@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camping Product Sale</title>
+
+    <link rel="stylesheet" href="Style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2f5d3a;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .search-box {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 8px 12px;
+            width: 180px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #2f5d3a;
+            color: white;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .cart {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .hero {
+            height: 330px;
+            background: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+                url("https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80") center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2f5d3a;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 36px;
+            opacity: 0.8;
+        }
+
+        .arrow.left {
+            left: 25px;
+        }
+
+        .arrow.right {
+            right: 25px;
+        }
+
+        .section {
+            padding: 35px 6%;
+            background: white;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            color: #2f5d3a;
+        }
+
+        .section-title a {
+            text-decoration: none;
+            color: #2f5d3a;
+            font-weight: bold;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: #f1f1f1;
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .category-card:hover,
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #2f5d3a;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .product-info button {
+            width: 100%;
+            padding: 10px;
+            background: #2f5d3a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .promo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+            background: #eef3ee;
+            padding: 35px 6%;
+        }
+
+        .promo img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .promo h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: #2f5d3a;
+        }
+
+        .promo p {
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 28px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .category-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box input {
+                width: 130px;
+            }
+        }
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="left-header">
+
+            <div class="dropdown">
+                <button class="dropdown-btn">☰</button>
+
+                <div class="dropdown-content">
+                    <a href="#">Camping Tents</a>
+                    <a href="#">Backpacks</a>
+                    <a href="#">Camping Lights</a>
+                    <a href="#">Cooking Tools</a>
+                </div>
+            </div>
+
+            <div class="logo">CampSale</div>
+
+        </div>
+
+        <nav>
+            <a href="Index.html">Home</a>
+            <a href="ProductPage2.html">Products</a>
+            <a href="AboutPage.html">About Us</a>
+            <a href="#contact-section">Contact</a>
+        </nav>
+
+        <form class="search-box">
+            <input type="text" placeholder="Search products...">
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="header-icons">
+            <a href="CartPage4.html">
+                <div class="cart">
+                    🛒
+                </div>
+            </a>
+            <a href="LoginPage.html">
+                <div class="profile-icon">
+                    👤
+                </div>
+            </a>
+
+
+        </div>
+
+    </header>
+
+    <section class="hero">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <div class="carousel-item active"
+                    style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80');">
+                    <div class="carousel-caption">
+                        <h1>Camping Gear Sale</h1>
+                        <p>Find tents, backpacks, lamps, cookware and more for your next trip.</p>
+                        <a href="#products" class="hero-btn">Shop Now</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1400&q=80');">
+                    <div class="carousel-caption">
+                        <h1>Adventure Starts Here</h1>
+                        <p>Get ready with strong and reliable camping products.</p>
+                        <a href="#products" class="hero-btn">Explore Gear</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1400&q=80');">
+                    <div class="carousel-caption">
+                        <h1>Up to 40% Off</h1>
+                        <p>Save more on tents, lights, backpacks and outdoor tools.</p>
+                        <a href="#products" class="hero-btn">View Deals</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <div class="section-title">
+            <h2>Shop by Category</h2>
+            <a href="#">View All →</a>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="Tent.png"
+                    alt="Tent">
+                <h3>Tents</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA4u17y3R--PgyzDG1N_1jDjHraVCQdm5-eg&s"
+                    alt="Backpack">
+                <h3>Backpacks</h3>
+            </div>
+            <div class="category-card">
+                <img src="Camping_Tools.png"
+                    alt="Camping tools">
+                <h3>Tools</h3>
+            </div>
+            <div class="category-card">
+                <img src="Lantern.png"
+                    alt="Lantern">
+                <h3>Camping Lantern</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzDIF4sPVkjp07eXXHmrLVITHVV2cd_kB2ZQ&s"
+                    alt="Outdoor wear">
+                <h3>Outdoor Wear</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-title">
+            <h2>Popular Products</h2>
+            <a href="ProductPage2.html">More →</a>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80"
+                    alt="Camping tent">
+                <div class="product-info">
+                    <h3>Waterproof Tent</h3>
+                    <p class="price">$89.00</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=500&q=80"
+                    alt="Camping backpack">
+                <div class="product-info">
+                    <h3>Travel Backpack</h3>
+                    <p class="price">$59.00</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=500&q=80"
+                    alt="Camping chair">
+                <div class="product-info">
+                    <h3>Folding Chair</h3>
+                    <p class="price">$29.00</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80"
+                    alt="Camping lamp">
+                <div class="product-info">
+                    <h3>LED Camping Lamp</h3>
+                    <p class="price">$19.00</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo">
+        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80"
+            alt="Camping offer">
+        <div>
+            <h2>Up to 40% Off Camping Essentials</h2>
+            <p>Prepare for your outdoor adventure with our best camping products. Limited-time offers are available for
+                tents, bags, lights, cookware and travel gear.</p>
+            <a href="#products" class="btn">Explore Deals</a>
+        </div>
+    </section>
+
+    <section class="discount-section">
+
+        <div class="discount-title">
+            <h2>Special Discounts</h2>
+            <p>Limited-time deals for outdoor lovers</p>
+        </div>
+
+        <div class="discount-grid">
+
+            <div class="discount-card">
+                <img src="https://outdoorgearlab.b-cdn.net/photos/33/45/456014_731_L2.jpg" alt="Camping Tent">
+
+                <div class="discount-info">
+                    <h3>Camping Tent</h3>
+                    <p class="old-price">$120</p>
+                    <p class="new-price">$79</p>
+                    <button>Buy Now</button>
+                </div>
+            </div>
+
+            <div class="discount-card">
+                <img src="https://easy-content-builder-demo.myshopify.com/cdn/shop/files/travel_backpack1.jpg?v=1685114018" alt="Travel Backpack">
+
+                <div class="discount-info">
+                    <h3>Travel Backpack</h3>
+                    <p class="old-price">$85</p>
+                    <p class="new-price">$49</p>
+                    <button>Buy Now</button>
+                </div>
+            </div>
+
+            <div class="discount-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC0BKW4IxsS8z0bXTA0dLSvH0MfIKiKtFFbA&s" alt="Camping Lantern">
+
+                <div class="discount-info">
+                    <h3>Camping Lantern</h3>
+                    <p class="old-price">$40</p>
+                    <p class="new-price">$19</p>
+                    <button>Buy Now</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+ 
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h2>CampSale</h2>
+                <p>
+                    Your trusted camping and outdoor gear store for every adventure.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="#">Tents</a>
+                <a href="#">Backpacks</a>
+                <a href="#">Camping Lights</a>
+                <a href="#">Cooking Tools</a>
+            </div>
+
+            <div class="footer-column" id="contact-section">
+  <h3>Contact</h3>
+                <p>Email: campsale@gmail.com</p>
+                <p>Phone: +95 123 456 789</p>
+                <p>Location: Yangon, Myanmar</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 CampSale. All Rights Reserved.
+        </div>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

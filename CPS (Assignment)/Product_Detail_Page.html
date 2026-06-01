@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampSale Product Detail</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7f5;
+      color: #1f3525;
+    }
+
+    header {
+      background: white;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-btn {
+      background: #2f5d3a;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 48px;
+      left: 0;
+      background: white;
+      min-width: 180px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 12px 16px;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background: #f1f1f1;
+      color: #2f5d3a;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111;
+      font-size: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      width: 230px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      width: 48px;
+      cursor: pointer;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-icon,
+    .cart {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .product-detail-page {
+      padding: 25px 6%;
+    }
+
+    .breadcrumb {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 14px 20px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    .breadcrumb a {
+      color: #2f5d3a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .detail-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .main-product-img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .thumb-row img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .thumb-row img:hover,
+    .thumb-row img.active {
+      border-color: #2f5d3a;
+    }
+
+    .product-detail h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #174d2a;
+    }
+
+    .review-line {
+      color: #f4a100;
+      margin-bottom: 15px;
+    }
+
+    .detail-price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2f5d3a;
+      margin-bottom: 18px;
+    }
+
+    .detail-text {
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .option-box {
+      margin-bottom: 22px;
+    }
+
+    .option-box h3 {
+      margin-bottom: 12px;
+      color: #174d2a;
+    }
+
+    .size-options,
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .size-options button {
+      padding: 10px 18px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .size-options button:hover,
+    .size-options button.active {
+      background: #2f5d3a;
+      color: white;
+      border-color: #2f5d3a;
+    }
+
+    .color-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      cursor: pointer;
+    }
+
+    .green { background: #2f5d3a; }
+    .orange { background: #c56b26; }
+    .black { background: #222; }
+    .gray { background: #aaa; }
+
+    .quantity-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .quantity-row input {
+      width: 70px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .action-buttons button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .add-cart {
+      background: #2f5d3a;
+      color: white;
+    }
+
+    .buy-now {
+      background: #174d2a;
+      color: white;
+    }
+
+    .product-info-box {
+      background: #f5f7f5;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .product-info-box p {
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .description-section {
+      margin-top: 25px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .description-section h2 {
+      color: #174d2a;
+      margin-bottom: 14px;
+    }
+
+    .description-section p {
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .similar-section {
+      margin-top: 25px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 30px;
+      position: relative;
+    }
+
+    .similar-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .similar-title h2 {
+      color: #174d2a;
+    }
+
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .similar-card {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .similar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .similar-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .similar-card-info {
+      padding: 14px;
+    }
+
+    .similar-card-info h3 {
+      margin-bottom: 8px;
+      color: #174d2a;
+    }
+
+    .similar-price {
+      color: #2f5d3a;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .slider-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-arrows button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #1f3525;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 950px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .detail-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .similar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .search-box input {
+        width: 160px;
+      }
+
+      .main-product-img {
+        height: 300px;
+      }
+
+      .thumb-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-detail h1 {
+        font-size: 28px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .similar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="left-header">
+      <div class="dropdown">
+        <button class="dropdown-btn">☰</button>
+        <div class="dropdown-content">
+          <a href="#">Tents</a>
+          <a href="#">Backpacks</a>
+          <a href="#">Camping Lights</a>
+          <a href="#">Cooking Tools</a>
+        </div>
+      </div>
+      <div class="logo">CampSale</div>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="ProductPage2.html">Products</a>
+      <a href="AboutPage.html">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <form class="search-box">
+      <input type="text" placeholder="Search products..." />
+      <button type="submit">🔍</button>
+    </form>
+
+    <div class="header-icons">
+      <div class="cart">🛒</div>
+      <div class="profile-icon">👤</div>
+    </div>
+  </header>
+
+  <main class="product-detail-page">
+
+    <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a> &gt; <a href="ProductPage2.html">Products</a> &gt; Product</div>
+
+    <section class="detail-wrapper">
+      <div class="product-gallery">
+        <img class="main-product-img" id="main-image" src="" alt="">
+
+        <div class="thumb-row">
+          <img class="active" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=400&q=80" alt="Tent thumbnail">
+          <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80" alt="Tent thumbnail">
+          <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80" alt="Tent thumbnail">
+          <img src="https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80" alt="Tent thumbnail">
+        </div>
+      </div>
+
+      <div class="product-detail">
+        <h1 id="product-name">Waterproof Camping Tent</h1>
+        <div class="review-line">★★★★★ <span style="color:#555;">(128 reviews)</span></div>
+        <div class="detail-price" id="product-price">$89.00</div>
+
+        <p class="detail-text" id="product-description"></p>
+
+        <div class="option-box">
+          <h3>Select Size</h3>
+          <div class="size-options">
+            <button>Small</button>
+            <button class="active">Medium</button>
+            <button>Large</button>
+            <button>Family Size</button>
+          </div>
+        </div>
+
+        <div class="option-box">
+          <h3>Select Color</h3>
+          <div class="color-options">
+            <span class="color-circle green"></span>
+            <span class="color-circle orange"></span>
+            <span class="color-circle black"></span>
+            <span class="color-circle gray"></span>
+          </div>
+        </div>
+
+        <div class="quantity-row">
+          <strong>Quantity:</strong>
+          <input type="number" value="1" min="1">
+        </div>
+
+        <div class="action-buttons">
+         <a href="CartPage4.html">
+         <button class="add-cart">Add to Cart</button>
+        </a>
+          <button class="buy-now">Buy Now</button>
+        </div>
+
+        <div class="product-info-box">
+          <p><strong>Material:</strong> Waterproof polyester</p>
+          <p><strong>Capacity:</strong> 2–4 persons</p>
+          <p><strong>Weight:</strong> 3.5 kg</p>
+          <p><strong>Delivery:</strong> Available within 3–5 days</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="description-section">
+      <h2>Product Description</h2>
+      <p id="long-description">
+        This waterproof camping tent is designed for people who enjoy outdoor adventures. It protects against light rain and wind while keeping the inside comfortable. The tent includes strong poles, a carrying bag, and enough space for sleeping gear. It is suitable for camping trips, hiking weekends, festivals, and family outdoor activities.
+      </p>
+    </section>
+
+    <section class="similar-section">
+      <div class="similar-title">
+        <h2>Similar Items</h2>
+        <div class="slider-arrows">
+          <button>‹</button>
+          <button>›</button>
+        </div>
+      </div>
+
+      <div class="similar-grid">
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=500&q=80" alt="Backpack">
+          <div class="similar-card-info">
+            <h3>Travel Backpack</h3>
+            <p class="similar-price">$59</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Lamp">
+          <div class="similar-card-info">
+            <h3>LED Camping Lamp</h3>
+            <p class="similar-price">$19</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1487730116645-74489c95b41b?auto=format&fit=crop&w=500&q=80" alt="Sleeping Bag">
+          <div class="similar-card-info">
+            <h3>Sleeping Bag</h3>
+            <p class="similar-price">$55</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=500&q=80" alt="Chair">
+          <div class="similar-card-info">
+            <h3>Folding Chair</h3>
+            <p class="similar-price">$29</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 CampSale. All Rights Reserved.</p>
+  </footer>
+  
+
+  <script>
+    const products = {
+      "tent": {
+            "name": "Waterproof Camping Tent",
+            "shortName": "Waterproof Tent",
+            "price": "$89.00",
+            "description": "Lightweight tent for outdoor camping.",
+            "longDescription": "This waterproof camping tent is designed for people who enjoy outdoor adventures. It protects against light rain and wind while keeping the inside comfortable. The tent includes strong poles, a carrying bag, and enough space for sleeping gear.",
+            "image": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Waterproof polyester",
+                  "Capacity: 2\u20134 persons",
+                  "Weight: 3.5 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "backpack": {
+            "name": "Travel Backpack",
+            "shortName": "Travel Backpack",
+            "price": "$59.00",
+            "description": "Durable bag for hiking and travel.",
+            "longDescription": "This travel backpack is designed for hikers and outdoor travelers. It includes multiple storage pockets, durable fabric, and comfortable shoulder support for long trips.",
+            "image": "https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Waterproof nylon",
+                  "Capacity: 45L",
+                  "Weight: 1.2 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "lamp": {
+            "name": "LED Camping Lamp",
+            "shortName": "LED Camping Lamp",
+            "price": "$19.00",
+            "description": "Bright light for night camping.",
+            "longDescription": "This LED camping lamp provides strong light for outdoor nights. It is rechargeable, compact, and useful for tents, hiking, and emergency situations.",
+            "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Power: Rechargeable battery",
+                  "Lighting: Warm LED",
+                  "Weight: 0.4 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "chair": {
+            "name": "Folding Chair",
+            "shortName": "Folding Chair",
+            "price": "$29.00",
+            "description": "Comfortable and easy to carry.",
+            "longDescription": "This folding chair is lightweight, portable, and comfortable. It is useful for camping, picnics, fishing, and travel.",
+            "image": "https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Steel frame and fabric",
+                  "Capacity: 120 kg",
+                  "Weight: 2 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "family-tent": {
+            "name": "Family Camping Tent",
+            "shortName": "Family Camping Tent",
+            "price": "$129.00",
+            "description": "Spacious tent for group camping trips.",
+            "longDescription": "This family camping tent gives more space for groups and family trips. It is designed for easy setup and comfortable outdoor sleeping.",
+            "image": "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Waterproof polyester",
+                  "Capacity: 5\u20136 persons",
+                  "Weight: 6.5 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "tool": {
+            "name": "Camping Tool Kit",
+            "shortName": "Camping Tool Kit",
+            "price": "$35.00",
+            "description": "Useful tools for outdoor survival.",
+            "longDescription": "This camping tool kit includes practical tools for outdoor activities. It helps with cooking, setting up gear, repairs, and survival situations.",
+            "image": "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Set: Multi-use outdoor tools",
+                  "Use: Camping and survival",
+                  "Weight: 0.8 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "cookware": {
+            "name": "Camping Cookware",
+            "shortName": "Camping Cookware",
+            "price": "$42.00",
+            "description": "Compact cooking set for outdoor meals.",
+            "longDescription": "This camping cookware set is compact, light, and easy to pack. It is useful for cooking simple meals while camping or hiking.",
+            "image": "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Stainless steel",
+                  "Set: Pot, pan, cup",
+                  "Weight: 1 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "lantern": {
+            "name": "Classic Lantern",
+            "shortName": "Classic Lantern",
+            "price": "$24.00",
+            "description": "Warm light lantern for night camping.",
+            "longDescription": "This classic lantern gives soft and warm lighting for campsites. It is suitable for tents, picnic tables, and outdoor relaxation.",
+            "image": "https://images.unsplash.com/photo-1496947850313-7743325fa58c?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1496947850313-7743325fa58c?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Lighting: Warm lantern light",
+                  "Battery: Rechargeable",
+                  "Weight: 0.6 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "jacket": {
+            "name": "Outdoor Jacket",
+            "shortName": "Outdoor Jacket",
+            "price": "$69.00",
+            "description": "Comfortable jacket for mountain weather.",
+            "longDescription": "This outdoor jacket is designed for cool weather, hiking, and camping. It is comfortable, durable, and easy to wear on outdoor trips.",
+            "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Wind-resistant fabric",
+                  "Size: S / M / L / XL",
+                  "Weight: 0.9 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "sleeping-bag": {
+            "name": "Sleeping Bag",
+            "shortName": "Sleeping Bag",
+            "price": "$55.00",
+            "description": "Soft and warm sleeping bag for cold nights.",
+            "longDescription": "This sleeping bag keeps you warm and comfortable during outdoor nights. It is easy to roll, carry, and store.",
+            "image": "https://images.unsplash.com/photo-1487730116645-74489c95b41b?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1487730116645-74489c95b41b?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Warm insulated fabric",
+                  "Size: Large",
+                  "Weight: 1.5 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      },
+      "boots": {
+            "name": "Hiking Boots",
+            "shortName": "Hiking Boots",
+            "price": "$79.00",
+            "description": "Strong boots for hiking and rough trails.",
+            "longDescription": "These hiking boots are made for rough outdoor trails. They provide support, grip, and comfort for long walks and mountain paths.",
+            "image": "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=900&q=80",
+            "thumbs": [
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80",
+                  "https://images.unsplash.com/photo-1532339142463-fd0a8979791a?auto=format&fit=crop&w=400&q=80"
+            ],
+            "details": [
+                  "Material: Leather and rubber sole",
+                  "Size: 38\u201344",
+                  "Weight: 1.1 kg",
+                  "Delivery: Available within 3\u20135 days"
+            ]
+      }
+};
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id") || "tent";
+    const product = products[productId] || products.tent;
+
+    document.title = product.name + " - CampSale";
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("product-price").textContent = product.price;
+    document.getElementById("product-description").textContent = product.description;
+    document.getElementById("long-description").textContent = product.longDescription;
+    document.getElementById("main-image").src = product.image;
+    document.getElementById("main-image").alt = product.name;
+    document.getElementById("breadcrumb").innerHTML =
+      '<a href="index.html">Home</a> &gt; <a href="ProductPage2.html">Products</a> &gt; ' + product.shortName;
+
+    const detailBox = document.querySelector(".product-info-box");
+    detailBox.innerHTML = product.details.map(text => {
+      const parts = text.split(":");
+      return "<p><strong>" + parts[0] + ":</strong>" + (parts[1] ? " " + parts.slice(1).join(":") : "") + "</p>";
+    }).join("");
+
+    const thumbRow = document.querySelector(".thumb-row");
+    thumbRow.innerHTML = "";
+    product.thumbs.forEach((thumb, index) => {
+      const img = document.createElement("img");
+      img.src = thumb;
+      img.alt = product.name + " thumbnail";
+      if (index === 0) img.classList.add("active");
+      img.addEventListener("click", () => {
+        document.getElementById("main-image").src = thumb.replace("w=400", "w=900");
+        document.querySelectorAll(".thumb-row img").forEach(item => item.classList.remove("active"));
+        img.classList.add("active");
+      });
+      thumbRow.appendChild(img);
+    });
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - CampSale</title>
+
+  <link rel="stylesheet" href="Style4.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f5f7f5;
+      color:#1f3525;
+    }
+
+    header{
+      background:white;
+      padding:12px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid #ddd;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:bold;
+      color:#174d2a;
+    }
+
+    nav{
+      display:flex;
+      gap:20px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#111;
+    }
+
+    .search-box{
+      display:flex;
+      border:1px solid #ccc;
+      border-radius:25px;
+      overflow:hidden;
+      background:white;
+    }
+
+    .search-box input{
+      border:none;
+      outline:none;
+      padding:10px 14px;
+      width:220px;
+    }
+
+    .search-box button{
+      border:none;
+      background:#2f5d3a;
+      color:white;
+      width:48px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .about-hero{
+      height:420px;
+      background-image:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:750px;
+    }
+
+    .hero-content h1{
+      font-size:56px;
+      margin-bottom:18px;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      line-height:1.7;
+      margin-bottom:28px;
+    }
+
+    .hero-content a{
+      display:inline-block;
+      background:#2f5d3a;
+      color:white;
+      text-decoration:none;
+      padding:14px 32px;
+      border-radius:8px;
+      font-weight:bold;
+    }
+
+    /* STORY SECTION */
+
+    .story-section{
+      padding:70px 6%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+      background:white;
+    }
+
+    .story-image img{
+      width:100%;
+      border-radius:12px;
+      height:420px;
+      object-fit:cover;
+    }
+
+    .story-content h2{
+      font-size:42px;
+      margin-bottom:18px;
+      color:#174d2a;
+    }
+
+    .story-content p{
+      color:#555;
+      line-height:1.8;
+      margin-bottom:18px;
+    }
+
+    .story-content a{
+      display:inline-block;
+      margin-top:10px;
+      background:#2f5d3a;
+      color:white;
+      text-decoration:none;
+      padding:13px 28px;
+      border-radius:8px;
+      font-weight:bold;
+    }
+
+    /* MISSION */
+
+    .mission-section{
+      padding:70px 6%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+      background:#f8faf8;
+    }
+
+    .mission-content h2{
+      font-size:42px;
+      margin-bottom:18px;
+      color:#174d2a;
+    }
+
+    .mission-content p{
+      color:#555;
+      line-height:1.8;
+      margin-bottom:18px;
+    }
+
+    .mission-content a{
+      display:inline-block;
+      margin-top:10px;
+      background:#2f5d3a;
+      color:white;
+      text-decoration:none;
+      padding:13px 28px;
+      border-radius:8px;
+      font-weight:bold;
+    }
+
+    .mission-image img{
+      width:100%;
+      border-radius:12px;
+      height:420px;
+      object-fit:cover;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#1f3525;
+      color:white;
+      text-align:center;
+      padding:28px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      header{
+        flex-wrap:wrap;
+        gap:15px;
+      }
+
+      nav{
+        width:100%;
+        justify-content:center;
+      }
+
+      .story-section,
+      .mission-section{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-content h1{
+        font-size:34px;
+      }
+
+      .hero-content p{
+        font-size:15px;
+      }
+
+      .story-content h2,
+      .mission-content h2{
+        font-size:32px;
+      }
+
+      .search-box input{
+        width:150px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">CampSale</div>
+
+    <nav>
+      <a href="Index.html">Home</a>
+            <a href="ProductPage2.html">Products</a>
+            <a href="AboutPage.html">About Us</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <form class="search-box">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </form>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="about-hero">
+
+    <div class="hero-content">
+
+      <h1>Adventure Starts With CampSale</h1>
+
+      <p>
+        We provide trusted camping and outdoor gear for explorers,
+        travelers, hikers, and adventure lovers who want quality
+        products for every journey.
+      </p>
+
+      <a href="#">Explore Products</a>
+
+    </div>
+
+  </section>
+
+  <!-- STORY -->
+
+  <section class="story-section">
+
+    <div class="story-image">
+
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80">
+
+    </div>
+
+    <div class="story-content">
+
+      <h2>Our Story</h2>
+
+      <p>
+        CampSale started with a simple goal: helping outdoor lovers
+        find reliable camping equipment at affordable prices.
+      </p>
+
+      <p>
+        From tents and backpacks to cooking tools and hiking gear,
+        we carefully select products that improve outdoor experiences
+        for every customer.
+      </p>
+
+      <p>
+        Today, CampSale continues to grow as a trusted outdoor store
+        for people who love adventure and nature.
+      </p>
+
+      <a href="#">Learn More</a>
+
+    </div>
+
+  </section>
+
+  <!-- MISSION -->
+
+  <section class="mission-section">
+
+    <div class="mission-content">
+
+      <h2>Our Mission</h2>
+
+      <p>
+        We believe outdoor adventures should be accessible, enjoyable,
+        and memorable for everyone.
+      </p>
+
+      <p>
+        CampSale focuses on providing durable products, better customer
+        experiences, and affordable prices while supporting outdoor
+        lifestyles.
+      </p>
+
+      <p>
+        Our mission is to inspire more people to explore nature with
+        confidence and comfort.
+      </p>
+
+      <a href="MemberPage4.html">Join Membership</a>
+
+    </div>
+
+    <div class="mission-image">
+
+      <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80">
+
+    </div>
+
+  </section>
+
+   <section class="achievement-section">
+
+  <div class="achievement-title">
+    <h2>Our Achievements</h2>
+    <p>
+      Over the years, CampSale has helped thousands of outdoor lovers
+      prepare for their adventures with trusted camping equipment.
+    </p>
+  </div>
+
+  <div class="achievement-grid">
+
+    <div class="achievement-card">
+      <h3>10K+</h3>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="achievement-card">
+      <h3>500+</h3>
+      <p>Camping Products</p>
+    </div>
+
+    <div class="achievement-card">
+      <h3>35+</h3>
+      <p>Outdoor Brand Partners</p>
+    </div>
+
+    <div class="achievement-card">
+      <h3>8 Years</h3>
+      <p>Outdoor Experience</p>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h2>CampSale</h2>
+
+      <p>
+        Trusted camping and outdoor gear store for adventurers,
+        hikers, and outdoor lovers.
+      </p>
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Quick Links</h3>
+
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Membership</a>
+      <a href="#">Contact</a>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Contact Us</h3>
+
+      <p>📧 campsale@gmail.com</p>
+      <p>📞 +95 123 456 789</p>
+      <p>📍 Yangon, Myanmar</p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Follow Us</h3>
+
+      <div class="footer-socials">
+
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 CampSale. All Rights Reserved.
+  </div>
+
+</footer>
+
+</body>
+</html>

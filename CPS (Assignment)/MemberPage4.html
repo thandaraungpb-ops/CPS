@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampSale Membership</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7f5;
+      color: #1f3525;
+    }
+
+    header {
+      background: white;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111;
+      font-size: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      width: 230px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      width: 48px;
+      cursor: pointer;
+    }
+
+    .profile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .membership-page {
+      padding: 28px 6%;
+    }
+
+    .page-title {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .page-title h1 {
+      font-size: 36px;
+      color: #174d2a;
+      margin-bottom: 8px;
+    }
+
+    .page-title p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .membership-hero {
+      margin-bottom: 25px;
+      min-height: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 45px;
+      color: white;
+      border: 1px solid #ddd;
+    }
+
+    .membership-hero-content {
+      max-width: 650px;
+    }
+
+    .membership-hero-content h2 {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .membership-hero-content p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      color: #f0f0f0;
+    }
+
+    .membership-hero-content a {
+      display: inline-block;
+      background: #2f5d3a;
+      color: white;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .membership-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .plans-card,
+    .summary-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .plans-card h2,
+    .summary-card h2 {
+      color: #174d2a;
+      margin-bottom: 18px;
+    }
+
+    .billing-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .billing-toggle button {
+      padding: 10px 18px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    .billing-toggle button.active {
+      background: #2f5d3a;
+      color: white;
+      border-color: #2f5d3a;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plan-option {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      background: #fafafa;
+    }
+
+    .plan-option:hover,
+    .plan-option.active {
+      border-color: #2f5d3a;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 15px;
+      background: #2f5d3a;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .plan-option h3 {
+      color: #174d2a;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: bold;
+      color: #2f5d3a;
+      margin-bottom: 12px;
+    }
+
+    .price span {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .plan-option ul {
+      list-style: none;
+      color: #444;
+    }
+
+    .plan-option li {
+      margin-bottom: 9px;
+      font-size: 14px;
+    }
+
+    .summary-card {
+      align-self: start;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: #333;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid #ddd;
+      padding-top: 18px;
+      margin-top: 18px;
+      color: #174d2a;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .payment-methods {
+      margin-top: 22px;
+      background: #f5f7f5;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .payment-methods h3 {
+      margin-bottom: 12px;
+      color: #174d2a;
+    }
+
+    .payment-methods label {
+      display: block;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .subscribe-btn {
+      display: block;
+      width: 100%;
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 22px;
+    }
+
+    .success-section {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 50px 25px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .success-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #dfe8df;
+      color: #2f5d3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .success-section h2 {
+      color: #174d2a;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .success-section p {
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 25px;
+      line-height: 1.6;
+    }
+
+    .success-section a {
+      display: inline-block;
+      background: #2f5d3a;
+      color: white;
+      text-decoration: none;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .benefit-banner {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .benefit-banner img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .benefit-banner h2 {
+      color: #174d2a;
+      margin-bottom: 10px;
+    }
+
+    .benefit-banner p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #1f3525;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 950px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .membership-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefit-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .membership-hero {
+        padding: 30px 22px;
+        min-height: 230px;
+      }
+
+      .membership-hero-content h2 {
+        font-size: 30px;
+      }
+
+      .membership-hero-content p {
+        font-size: 15px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .search-box input {
+        width: 150px;
+      }
+
+      .page-title h1,
+      .success-section h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CampSale</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="ProductPage2.html">product</a>
+      <a href="AboutPage.html">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <form class="search-box">
+      <input type="text" placeholder="Search products..." />
+      <button type="submit">🔍</button>
+    </form>
+
+    <div class="profile-icon">👤</div>
+  </header>
+
+  <main class="membership-page">
+
+    <section class="page-title">
+      <h1>CampSale Membership</h1>
+      <p>Join our outdoor member club to receive exclusive discounts, free shipping benefits, early access to sales, and member-only camping rewards.</p>
+    </section>
+
+    <section class="membership-hero">
+      <div class="membership-hero-content">
+        <h2>Save More on Every Adventure</h2>
+        <p>Become a CampSale member and enjoy exclusive discounts, free shipping benefits, early sale access, and special outdoor rewards.</p>
+        <a href="#plans">View Plans</a>
+      </div>
+    </section>
+
+    <section class="membership-layout" id="plans">
+
+      <div class="plans-card">
+        <h2>Choose Your Plan</h2>
+
+        <div class="billing-toggle">
+          <button class="billing-btn active" data-billing="monthly">Monthly</button>
+          <button class="billing-btn" data-billing="yearly">Yearly Save 20%</button>
+        </div>
+
+        <div class="plan-grid">
+          <div class="plan-option" data-plan="Basic" data-monthly="4.99" data-yearly="47.90" data-discount="5%">
+            <h3>Basic</h3>
+            <div class="price">$4.99 <span>/ month</span></div>
+            <ul>
+              <li>✓ 5% product discount</li>
+              <li>✓ Order tracking</li>
+              <li>✓ Member newsletter</li>
+            </ul>
+          </div>
+
+          <div class="plan-option active" data-plan="Explorer" data-monthly="9.99" data-yearly="95.90" data-discount="10%">
+            <span class="badge">Popular</span>
+            <h3>Explorer</h3>
+            <div class="price">$9.99 <span>/ month</span></div>
+            <ul>
+              <li>✓ 10% product discount</li>
+              <li>✓ Free shipping over $50</li>
+              <li>✓ Early sale access</li>
+            </ul>
+          </div>
+
+          <div class="plan-option" data-plan="Adventure Pro" data-monthly="14.99" data-yearly="143.90" data-discount="15%">
+            <h3>Adventure Pro</h3>
+            <div class="price">$14.99 <span>/ month</span></div>
+            <ul>
+              <li>✓ 15% product discount</li>
+              <li>✓ Free shipping all orders</li>
+              <li>✓ Priority support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <h2>Subscription Summary</h2>
+
+        <div class="summary-row">
+          <span>Selected Plan</span>
+          <strong id="selected-plan">Explorer</strong>
+        </div>
+        <div class="summary-row">
+          <span>Billing</span>
+          <strong id="selected-billing">Monthly</strong>
+        </div>
+        <div class="summary-row">
+          <span>Member Discount</span>
+          <strong id="selected-discount">10%</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong>$<span id="summary-total">9.99</span></strong>
+        </div>
+
+        <div class="payment-methods">
+          <h3>Payment Method</h3>
+          <label><input type="radio" name="payment" checked> Card Payment</label>
+          <label><input type="radio" name="payment"> Mobile Pay</label>
+          <label><input type="radio" name="payment"> Cash / Counter Payment</label>
+        </div>
+
+        <button class="subscribe-btn">Subscribe Now</button>
+      </aside>
+
+    </section>
+
+    <section class="success-section">
+      <div class="success-icon">✓</div>
+      <h2>Unlock Your Camping Benefits</h2>
+      <p>Members get better prices, faster checkout, saved carts, and special camping deals made for outdoor lovers. Start your membership and prepare for your next adventure with more savings.</p>
+      <a href="Index.html">Explore Member Deals</a>
+    </section>
+
+    <section class="benefit-banner">
+      <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80" alt="Camping members">
+      <div>
+        <h2>Why Become a CampSale Member?</h2>
+        <p>CampSale membership is designed for customers who buy camping gear regularly. You can save money on tents, backpacks, lights, cookware, and outdoor tools while enjoying exclusive seasonal promotions.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 CampSale. All Rights Reserved.</p>
+  </footer>
+
+
+  <script>
+    const planOptions = document.querySelectorAll('.plan-option');
+    const billingButtons = document.querySelectorAll('.billing-btn');
+
+    let selectedPlan = document.querySelector('.plan-option.active');
+    let selectedBilling = 'monthly';
+
+    function updatePlanPrices() {
+      planOptions.forEach(plan => {
+        const price = selectedBilling === 'monthly'
+          ? plan.dataset.monthly
+          : plan.dataset.yearly;
+
+        const period = selectedBilling === 'monthly' ? '/ month' : '/ year';
+        plan.querySelector('.price').innerHTML = `$${Number(price).toFixed(2)} <span>${period}</span>`;
+      });
+    }
+
+    function updateSummary() {
+      updatePlanPrices();
+
+      const planName = selectedPlan.dataset.plan;
+      const discount = selectedPlan.dataset.discount;
+      const price = selectedBilling === 'monthly'
+        ? selectedPlan.dataset.monthly
+        : selectedPlan.dataset.yearly;
+
+      document.getElementById('selected-plan').textContent = planName;
+      document.getElementById('selected-billing').textContent =
+        selectedBilling === 'monthly' ? 'Monthly' : 'Yearly Save 20%';
+      document.getElementById('selected-discount').textContent = discount;
+      document.getElementById('summary-total').textContent = Number(price).toFixed(2);
+    }
+
+    planOptions.forEach(plan => {
+      plan.addEventListener('click', () => {
+        planOptions.forEach(item => item.classList.remove('active'));
+        plan.classList.add('active');
+        selectedPlan = plan;
+        updateSummary();
+      });
+    });
+
+    billingButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        billingButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        selectedBilling = button.dataset.billing;
+        updateSummary();
+      });
+    });
+
+    updateSummary();
+  </script>
+
+</body>
+</html>

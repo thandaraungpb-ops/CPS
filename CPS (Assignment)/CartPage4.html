@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampSale Cart</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7f5;
+      color: #1f3525;
+    }
+
+    header {
+      background: white;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111;
+      font-size: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      width: 230px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      width: 48px;
+      cursor: pointer;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-icon,
+    .cart-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cart-page {
+      padding: 25px 6%;
+    }
+
+    .cart-heading {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-heading h1 {
+      color: #174d2a;
+    }
+
+    .cart-info-bar {
+      margin-bottom: 25px;
+    }
+
+    .promo-banner {
+      min-height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 35px 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: white;
+    }
+
+    .promo-banner h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .promo-banner p {
+      font-size: 17px;
+      color: #f0f0f0;
+      max-width: 650px;
+      line-height: 1.5;
+    }
+
+    .promo-banner a {
+      background: white;
+      color: #174d2a;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 6px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .promo-banner a:hover {
+      background: #2f5d3a;
+      color: white;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .cart-items,
+    .cart-summary {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .cart-table-head {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 15px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .item-info img {
+      width: 85px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .item-info h3 {
+      color: #174d2a;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .item-info p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .quantity-control button {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: #f1f1f1;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .quantity-control span {
+      width: 38px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .remove-btn {
+      background: #f5eeee;
+      color: #9b2c2c;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 15px;
+    }
+
+    .cart-actions a,
+    .cart-actions button {
+      text-decoration: none;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .continue-btn {
+      background: #eef3ee;
+      color: #174d2a;
+    }
+
+    .clear-btn {
+      background: #2f5d3a;
+      color: white;
+    }
+
+    .cart-summary h2 {
+      color: #174d2a;
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: #333;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid #ddd;
+      padding-top: 18px;
+      margin-top: 18px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #174d2a;
+    }
+
+    .coupon-box {
+      margin: 22px 0;
+    }
+
+    .coupon-box label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .coupon-input {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .coupon-input input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px;
+    }
+
+    .coupon-input button {
+      border: none;
+      background: #2f5d3a;
+      color: white;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #2f5d3a;
+      color: white;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .payment-box {
+      margin-top: 22px;
+      background: #f5f7f5;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .payment-box label {
+      display: block;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .similar-section {
+      margin-top: 25px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 30px;
+    }
+
+    .similar-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .similar-title h2 {
+      color: #174d2a;
+    }
+
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .similar-card {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .similar-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .similar-card-info {
+      padding: 14px;
+    }
+
+    .similar-card-info h3 {
+      color: #174d2a;
+      margin-bottom: 8px;
+    }
+
+    .similar-card-info p {
+      color: #2f5d3a;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #1f3525;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 950px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .similar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .promo-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+      }
+
+      .promo-banner h2 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .search-box input {
+        width: 160px;
+      }
+
+      .cart-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .cart-table-head {
+        display: none;
+      }
+
+      .cart-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .item-info {
+        align-items: flex-start;
+      }
+
+      .cart-actions {
+        flex-direction: column;
+      }
+
+      .similar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="left-header">
+      <div class="logo">CampSale</div>
+    </div>
+
+    <nav>
+      <a href="Index.html">Home</a>
+            <a href="ProductPage2.html">Products</a>
+            <a href="AboutPage.html">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <form class="search-box">
+      <input type="text" placeholder="Search products..." />
+      <button type="submit">🔍</button>
+    </form>
+
+    <div class="header-icons">
+      <div class="cart-icon">🛒</div>
+      <div class="profile-icon">👤</div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+
+    <section class="cart-heading">
+      <div>
+        <h1>Shopping Cart</h1>
+        <p>You have 4 items in your cart</p>
+      </div>
+      <strong>Total Fee: $<span id="heading-total">246.00</span></strong>
+    </section>
+
+    <section class="cart-info-bar">
+      <div class="promo-banner">
+        <div>
+          <h2>🔥 Summer Camping Sale</h2>
+          <p>Get up to 30% OFF on selected outdoor gear and camping essentials. Limited-time offer for your next adventure.</p>
+        </div>
+
+        <a href="products.html">Shop Deals</a>
+      </div>
+    </section>
+
+    <section class="cart-layout">
+
+      <div class="cart-items">
+        <div class="cart-table-head">
+          <span>Product</span>
+          <span>Quantity</span>
+          <span>Price</span>
+          <span>Action</span>
+        </div>
+
+        <div class="cart-item" data-price="89">
+          <div class="item-info">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80" alt="Tent">
+            <div>
+              <h3>Waterproof Tent</h3>
+              <p>Size: Medium | Color: Green</p>
+            </div>
+          </div>
+
+          <div class="quantity-control">
+            <button class="minus-btn">-</button>
+            <span class="qty">1</span>
+            <button class="plus-btn">+</button>
+          </div>
+
+          <strong>$<span class="item-total">89.00</span></strong>
+          <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="cart-item" data-price="59">
+          <div class="item-info">
+            <img src="https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=500&q=80" alt="Backpack">
+            <div>
+              <h3>Travel Backpack</h3>
+              <p>Color: Black | 45L</p>
+            </div>
+          </div>
+
+          <div class="quantity-control">
+            <button class="minus-btn">-</button>
+            <span class="qty">1</span>
+            <button class="plus-btn">+</button>
+          </div>
+
+          <strong>$<span class="item-total">59.00</span></strong>
+          <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="cart-item" data-price="19">
+          <div class="item-info">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Lamp">
+            <div>
+              <h3>LED Camping Lamp</h3>
+              <p>Warm light | Rechargeable</p>
+            </div>
+          </div>
+
+          <div class="quantity-control">
+            <button class="minus-btn">-</button>
+            <span class="qty">2</span>
+            <button class="plus-btn">+</button>
+          </div>
+
+          <strong>$<span class="item-total">38.00</span></strong>
+          <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="cart-item" data-price="55">
+          <div class="item-info">
+            <img src="https://images.unsplash.com/photo-1487730116645-74489c95b41b?auto=format&fit=crop&w=500&q=80" alt="Sleeping Bag">
+            <div>
+              <h3>Sleeping Bag</h3>
+              <p>Size: Large | Winter type</p>
+            </div>
+          </div>
+
+          <div class="quantity-control">
+            <button class="minus-btn">-</button>
+            <span class="qty">1</span>
+            <button class="plus-btn">+</button>
+          </div>
+
+          <strong>$<span class="item-total">55.00</span></strong>
+          <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="cart-actions">
+          <a class="continue-btn" href="ProductPage2.html">Continue Shopping</a>
+          <button class="clear-btn">Clear Cart</button>
+        </div>
+      </div>
+
+      <aside class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong>$<span id="subtotal">241.00</span></strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <strong>$<span id="delivery-fee">5.00</span></strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Discount</span>
+          <strong>-$0.00</strong>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong>$<span id="grand-total">246.00</span></strong>
+        </div>
+
+        <div class="coupon-box">
+          <label>Promo Code</label>
+          <div class="coupon-input">
+            <input type="text" placeholder="Enter code">
+            <button>Apply</button>
+          </div>
+        </div>
+
+        <div class="payment-box">
+          <label><input type="radio" name="payment" checked> Cash on Delivery</label>
+          <label><input type="radio" name="payment"> Card Payment</label>
+          <label><input type="radio" name="payment"> Mobile Pay</label>
+        </div>
+
+        <a class="checkout-btn" href="#">Proceed to Checkout</a>
+      </aside>
+
+    </section>
+
+    <section class="similar-section">
+      <div class="similar-title">
+        <h2>You May Also Like</h2>
+        <p>‹  ›</p>
+      </div>
+
+      <div class="similar-grid">
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=500&q=80" alt="Chair">
+          <div class="similar-card-info">
+            <h3>Folding Chair</h3>
+            <p>$29</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=500&q=80" alt="Tools">
+          <div class="similar-card-info">
+            <h3>Camping Tool Kit</h3>
+            <p>$35</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80" alt="Jacket">
+          <div class="similar-card-info">
+            <h3>Outdoor Jacket</h3>
+            <p>$69</p>
+          </div>
+        </div>
+
+        <div class="similar-card">
+          <img src="https://images.unsplash.com/photo-1496947850313-7743325fa58c?auto=format&fit=crop&w=500&q=80" alt="Lantern">
+          <div class="similar-card-info">
+            <h3>Classic Lantern</h3>
+            <p>$24</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 CampSale. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const deliveryFee = 5;
+
+    function updateCartTotals() {
+      let subtotal = 0;
+      let itemCount = 0;
+
+      document.querySelectorAll('.cart-item').forEach(item => {
+        const price = Number(item.dataset.price);
+        const qty = Number(item.querySelector('.qty').textContent);
+        const itemTotal = price * qty;
+
+        item.querySelector('.item-total').textContent = itemTotal.toFixed(2);
+        subtotal += itemTotal;
+        itemCount += qty;
+      });
+
+      const grandTotal = subtotal + deliveryFee;
+
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('grand-total').textContent = grandTotal.toFixed(2);
+      document.getElementById('heading-total').textContent = grandTotal.toFixed(2);
+
+      const itemText = document.querySelector('.cart-heading p');
+      itemText.textContent = `You have ${itemCount} item${itemCount !== 1 ? 's' : ''} in your cart`;
+    }
+
+    document.querySelectorAll('.plus-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const qty = button.parentElement.querySelector('.qty');
+        qty.textContent = Number(qty.textContent) + 1;
+        updateCartTotals();
+      });
+    });
+
+    document.querySelectorAll('.minus-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const qty = button.parentElement.querySelector('.qty');
+        const currentQty = Number(qty.textContent);
+
+        if (currentQty > 1) {
+          qty.textContent = currentQty - 1;
+          updateCartTotals();
+        }
+      });
+    });
+
+    document.querySelectorAll('.remove-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        button.closest('.cart-item').remove();
+        updateCartTotals();
+      });
+    });
+
+    document.querySelector('.clear-btn').addEventListener('click', () => {
+      document.querySelectorAll('.cart-item').forEach(item => item.remove());
+      updateCartTotals();
+    });
+
+    updateCartTotals();
+  </script>
+
+
+
+</body>
+</html>
